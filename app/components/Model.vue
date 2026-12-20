@@ -42,19 +42,17 @@ onMounted(async () => {
   const { model, gltfScene } = await loadModel()
   setPosition()
   setModelCenterAndPosition(model)
-  console.log('centerX', centerX.value)
-  console.log('centerY', centerY.value)
   insertModelInScene(model, gltfScene)
 
   animate()
 })
 
 function insertModelInScene(model, gltfScene) {
-  /* requestIdleCallback(() => { */
-  /* }) */
-  pivot.add(model)
-  scene.add(pivot)
-  scene.add(gltfScene)
+  requestIdleCallback(() => {
+    pivot.add(model)
+    scene.add(pivot)
+    scene.add(gltfScene)
+  })
 }
 
 function setPosition() {
@@ -111,7 +109,7 @@ function animate() {
     mobileMutations()
   }
 
-  renderer.render(scene, camera)
+  // renderer.render(scene, camera)
 }
 
 function computePivot() {
@@ -169,8 +167,7 @@ async function loadModel() {
   }
 }
 
-function setModelCenterAndPosition(model, modelSize) {
-  console.log('modelSize', modelSize)
+function setModelCenterAndPosition(model) {
   // Model position
   const box = new Box3().setFromObject(model)
   const { y } = box.getSize(new Vector3())
@@ -179,8 +176,9 @@ function setModelCenterAndPosition(model, modelSize) {
   // Model center
   const windowWith = window.innerWidth
   const windowHeight = window.innerHeight
-  const centerOffsetY = modelSize / 2 + 32
-  const centerOffsetX = modelSize / 2 + (windowWith - props.containerSize) / 2
+  const centerOffsetY = height.value / 2 + 32
+  const centerOffsetX =
+    height.value / 2 + (windowWith - props.containerSize) / 2
 
   centerX.value = ((windowWith - centerOffsetX) / windowWith) * 100
   centerY.value = ((centerOffsetY + 300) / windowHeight) * 100
