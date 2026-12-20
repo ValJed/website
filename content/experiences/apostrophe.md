@@ -4,7 +4,7 @@ description: 'In-context editing CMS'
 date: 2020-11-01
 logoImg: '/logo/apostrophe.svg'
 logoTitle: 'ApostropheCMS'
-period: 'November 2020 - Today'
+period: 'November 2020 - December 2025'
 stack: ['NodeJs', 'Vue', 'MongoDB', 'AWS']
 ---
 
